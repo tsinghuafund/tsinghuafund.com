@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>水木南国 · 专注清华系创业者</title>
+    <!-- Bootstrap 5 CSS + 图标库 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* 清华紫色主题 + 蓝白基调 */
+        :root {
+            --tsinghua-purple: #6A1B9A;   /* 深紫，接近清华紫 */
+            --light-purple: #9C4DCC;      /* 浅紫 */
+            --deep-blue: #1A237E;         /* 深蓝点缀 */
+            --soft-bg: #F8F9FF;           /* 极浅紫白背景 */
+            --gray-text: #4A5568;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+            color: #1E2A3E;
+            background-color: white;
+            scroll-behavior: smooth;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background-color: white !important;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            padding: 1rem 0;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: var(--tsinghua-purple) !important;
+            letter-spacing: -0.3px;
+        }
+        .nav-link {
+            font-weight: 500;
+            color: #2d3748 !important;
+            margin: 0 0.5rem;
+            transition: color 0.2s;
+        }
+        .nav-link:hover {
+            color: var(--tsinghua-purple) !important;
+        }
+
+        /* 按钮风格 */
+        .btn-purple {
+            background-color: var(--tsinghua-purple);
+            border: none;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .btn-purple:hover {
+            background-color: var(--light-purple);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(106,27,154,0.2);
+            color: white;
+        }
+        .btn-outline-purple {
+            border: 2px solid var(--tsinghua-purple);
+            background: transparent;
+            color: var(--tsinghua-purple);
+            border-radius: 40px;
+            padding: 10px 24px;
+            font-weight: 600;
+        }
+        .btn-outline-purple:hover {
+            background-color: var(--tsinghua-purple);
+            color: white;
+        }
+
+        /* Hero区 */
+        .hero {
+            background: linear-gradient(135deg, #F5F0FF 0%, #E9EFFF 100%);
+            padding: 100px 0 80px;
+        }
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: var(--deep-blue);
+            line-height: 1.2;
+        }
+        .hero .highlight {
+            color: var(--tsinghua-purple);
+            border-bottom: 3px solid var(--tsinghua-purple);
+            display: inline-block;
+        }
+
+        /* 通用标题 */
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--tsinghua-purple);
+        }
+
+        /* 团队卡片 */
+        .team-card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.8rem;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.03);
+            transition: all 0.3s;
+            border: 1px solid rgba(106,27,154,0.08);
+        }
+        .team-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -12px rgba(106,27,154,0.15);
+            border-color: rgba(106,27,154,0.2);
+        }
+        .team-img {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 1.2rem;
+            border: 3px solid var(--tsinghua-purple);
+            padding: 4px;
+        }
+        .team-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+        .team-title {
+            color: var(--tsinghua-purple);
+            font-weight: 600;
+            margin: 0.5rem 0;
+        }
+
+        /* 活动卡片 */
+        .event-card {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.05);
+            transition: 0.2s;
+            height: 100%;
+            border: none;
+        }
+        .event-card img {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+        }
+
+        /* 报名区 */
+        .register-section {
+            background: linear-gradient(120deg, #F0EBFF 0%, #E3EEFF 100%);
+            border-radius: 48px;
+            padding: 3rem 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0B1120;
+            color: #a0aec0;
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+        }
+        footer a {
+            color: #cbd5e0;
+            text-decoration: none;
+        }
+        footer a:hover {
+            color: white;
+        }
+        .social-icons i {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            color: #a0aec0;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 导航栏 -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">水木南国</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#about">关于</a></li>
+                <li class="nav-item"><a class="nav-link" href="#team">团队</a></li>
+                <li class="nav-item"><a class="nav-link" href="#events">路演</a></li>
+                <li class="nav-item"><a class="nav-link" href="#register">报名</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">联系</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero 主视觉 -->
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <h1>专注 <span class="highlight">清华系创业者</span><br>从早期陪伴到伟大</h1>
+                <p class="lead mt-4 text-secondary">水木南国 · 深度赋能 ｜ 精准路演 ｜ 顶级圈层</p>
+                <a href="#register" class="btn btn-purple me-3 mt-2"><i class="fas fa-bolt"></i> 项目报名</a>
+                <a href="#register" class="btn btn-outline-purple mt-2"><i class="fas fa-users"></i> 观摩申请</a>
+            </div>
+            <div class="col-lg-5 text-center mt-5 mt-lg-0">
+                <i class="fas fa-chalkboard-user" style="font-size: 12rem; color: var(--tsinghua-purple); opacity: 0.2;"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 公司介绍 -->
+<section id="about" class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 text-center">
+            <span class="badge bg-light text-purple mb-3" style="background:#EDE7F6; color:#6A1B9A;">水木南国 · 始于清华</span>
+            <h2 class="section-title">关于我们</h2>
+            <p class="fs-5 text-muted mt-4">水木南国由多位清华校友联合创立，专注早期科技、硬科技领域。我们不仅是出资人，更是创业者的第一轮陪跑者。</p>
+            <p class="text-muted">每年举办10+场闭门路演，仅限清华校友及顶尖投资机构参与，致力于打造「清华系创业者的第一站」。</p>
+        </div>
+    </div>
+</section>
+
+<!-- 团队介绍 -->
+<section id="team" class="bg-light py-5" style="background: var(--soft-bg);">
+    <div class="container py-4">
+        <div class="text-center">
+            <h2 class="section-title">核心团队</h2>
+            <p class="text-muted mb-5">清华基因 · 投资经验 · 产业资源</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="team-card">
+                    <img src="https://placehold.co/400x400?text=合伙人+1" class="team-img" alt="合伙人">
+                    <h4 class="team-name">张水木</h4>
+                    <div class="team-title">创始合伙人</div>
+                    <p class="text-muted small">清华大学计算机本硕，前红杉资本VP，主导过多个AI独角兽早期投资。</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="team-card">
+                    <img src="https://placehold.co/400x400?text=合伙人+2" class="team-img" alt="合伙人">
+                    <h4 class="team-name">李南国</h4>
+                    <div class="team-title">管理合伙人</div>
+                    <p class="text-muted small">清华经管，曾任高盛投行部，帮助十余家科技公司完成后续融资。</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="team-card">
+                    <img src="https://placehold.co/400x400?text=投资总监" class="team-img" alt="投资总监">
+                    <h4 class="team-name">王知行</h4>
+                    <div class="team-title">投资总监</div>
+                    <p class="text-muted small">清华电子系博士，硬科技赛道深耕者，已投出3家估值超10亿公司。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 过往路演活动 -->
+<section id="events" class="container py-5">
+    <div class="text-center">
+        <h2 class="section-title">路演 · 论坛</h2>
+        <p class="text-muted mb-5">高门槛 · 高质量 · 高效对接</p>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card event-card">
+                <img src="https://placehold.co/600x400/EDE7F6/6A1B9A?text=清华AI路演" class="card-img-top" alt="路演1">
+                <div class="card-body">
+                    <h5 class="card-title">2025 清华AI专场路演</h5>
+                    <p class="card-text text-muted small"><i class="far fa-calendar-alt"></i> 2025.03.22</p>
+                    <p class="card-text">10个清华系AI项目，30家一线机构参与，现场达成6份TS。</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card event-card">
+                <img src="https://placehold.co/600x400/E8EAF6/1A237E?text=硬科技沙龙" class="card-img-top" alt="路演2">
+                <div class="card-body">
+                    <h5 class="card-title">硬科技闭门论坛</h5>
+                    <p class="card-text text-muted small"><i class="far fa-calendar-alt"></i> 2024.12.08</p>
+                    <p class="card-text">半导体、新材料，清华教授与顶级VC深度对话。</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card event-card">
+                <img src="https://placehold.co/600x400/EDE7F6/6A1B9A?text=生物医药路演" class="card-img-top" alt="路演3">
+                <div class="card-body">
+                    <h5 class="card-title">生物医药专场</h5>
+                    <p class="card-text text-muted small"><i class="far fa-calendar-alt"></i> 2024.09.15</p>
+                    <p class="card-text">清华生命科学学院联合主办，5个项目获融资。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="text-center mt-4">
+        <a href="#" class="btn btn-outline-purple">查看全部活动 <i class="fas fa-arrow-right"></i></a>
+    </div>
+</section>
+
+<!-- 报名区域（项目路演+观摩 两个二维码示例） -->
+<section id="register" class="container my-5">
+    <div class="register-section">
+        <div class="row text-center">
+            <div class="col-lg-12 mb-4">
+                <h2 class="fw-bold" style="color: var(--tsinghua-purple);">立即报名</h2>
+                <p class="text-muted">符合条件：清华校友 / 早期创业者 / 合格投资人</p>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="bg-white p-4 rounded-4 shadow-sm mx-3">
+                    <i class="fas fa-microphone-alt" style="font-size: 2.5rem; color: var(--tsinghua-purple);"></i>
+                    <h4 class="mt-3">路演项目报名</h4>
+                    <p>提交BP，审核通过后安排专场路演</p>
+                    <!-- 这里放你的表单二维码，替换 src -->
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://forms.example.com/bp" alt="项目报名二维码" style="width: 150px;">
+                    <p class="small text-muted mt-2">扫码填写项目信息</p>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="bg-white p-4 rounded-4 shadow-sm mx-3">
+                    <i class="fas fa-chalkboard-user" style="font-size: 2.5rem; color: var(--light-purple);"></i>
+                    <h4 class="mt-3">观摩 / 投资人通道</h4>
+                    <p>机构投资人、清华校友观摩报名</p>
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://forms.example.com/visit" alt="观摩报名二维码" style="width: 150px;">
+                    <p class="small text-muted mt-2">扫码填写观摩信息</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 联系方式 -->
+<section id="contact" class="container py-4 text-center">
+    <h2 class="section-title">联系我们</h2>
+    <div class="row mt-4 justify-content-center">
+        <div class="col-md-4 mb-3">
+            <i class="fas fa-envelope fa-2x" style="color: var(--tsinghua-purple);"></i>
+            <p class="mt-2 fs-5">bp@shuimunanguo.com</p>
+            <small class="text-muted">商业计划书直投</small>
+        </div>
+        <div class="col-md-4 mb-3">
+            <i class="fab fa-weixin fa-2x" style="color: var(--tsinghua-purple);"></i>
+            <p class="mt-2 fs-5">shuimu_nanguo</p>
+            <small class="text-muted">官方微信</small>
+        </div>
+        <div class="col-md-4 mb-3">
+            <i class="fas fa-map-marker-alt fa-2x" style="color: var(--tsinghua-purple);"></i>
+            <p class="mt-2 fs-5">北京 · 清华科技园</p>
+            <small class="text-muted">只接受预约拜访</small>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container text-center">
+        <div class="social-icons mb-3">
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+        <p>© 2025 水木南国 · 清华基因 长期主义</p>
+        <p class="small">仅限合格投资者及清华校友内部交流</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
